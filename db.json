@@ -1,0 +1,25 @@
+{
+  "categories": [
+    {
+      "id": "cat-1",
+      "libelle": "Categorie 1"
+    },
+    {
+      "id": "cat-2",
+      "libelle": "Catt"
+    },
+    {
+      "id": "Py_hWyW9bos",
+      "libelle": "Informatique"
+    },
+    {
+      "id": "KuuBUGErqiE",
+      "libelle": "economie"
+    },
+    {
+      "id": "uLFXMLt3WAo",
+      "libelle": "Politique"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
