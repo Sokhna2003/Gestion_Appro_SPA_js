@@ -6,7 +6,7 @@
     },
     {
       "id": "cat-2",
-      "libelle": "Catt"
+      "libelle": "Stockage"
     },
     {
       "id": "Py_hWyW9bos",
@@ -19,6 +19,41 @@
     {
       "id": "uLFXMLt3WAo",
       "libelle": "Politique"
+    }
+  ],
+  "produits": [
+    {
+      "id": "fxcoqwa0FdQ",
+      "nom": "gt",
+      "reference": "YETE",
+      "categorieId": "cat-2",
+      "prixAchat": 87,
+      "prixVente": 400,
+      "quantite": 67,
+      "imageUrl": "https://res.cloudinary.com/dhevj2qfc/image/upload/v1781774047/z5qldiskvoenz1zqalyj.png",
+      "imagePublicId": "z5qldiskvoenz1zqalyj"
+    },
+    {
+      "id": "wcIG7SsMWFM",
+      "nom": "Souris",
+      "reference": "SOU-78",
+      "categorieId": "Py_hWyW9bos",
+      "prixAchat": 1000,
+      "prixVente": 1500,
+      "quantite": 13,
+      "imageUrl": "https://res.cloudinary.com/dhevj2qfc/image/upload/v1781788759/n0oleg37h94dnqzhyxwq.png",
+      "imagePublicId": "n0oleg37h94dnqzhyxwq"
+    },
+    {
+      "id": "6P867kYr7xA",
+      "nom": "pppp",
+      "reference": "PPP-78",
+      "categorieId": "uLFXMLt3WAo",
+      "prixAchat": 1000,
+      "prixVente": 1500,
+      "quantite": 9,
+      "imageUrl": "https://res.cloudinary.com/dhevj2qfc/image/upload/v1781788855/wv2srn167rmeouc0eybh.jpg",
+      "imagePublicId": "wv2srn167rmeouc0eybh"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

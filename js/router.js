@@ -1,12 +1,15 @@
 import { showToast } from "./components/toast.js";
 import { renderCategoriesPage } from "./pages/categoriesPage.js";
+import { renderProduitsPage } from "./pages/produitsPage.js";
 
 const routes = {
   categories: renderCategoriesPage,
+  produits: renderProduitsPage,
 };
 
 const titles = {
   categories: "Catégories",
+  produits: "produits",
 
 };
 

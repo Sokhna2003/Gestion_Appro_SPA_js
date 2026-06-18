@@ -1,5 +1,6 @@
 const NAV_LINKS = [
   { page: "categories", label: "Catégories", icon: "fa-tags" },
+  { page: "produits", label: "produits", icon: "fa-box" },
 
 ];
 
