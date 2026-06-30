@@ -5,6 +5,7 @@ import { showToast } from "../components/toast.js";
 import { escapeHtml } from "../utils/html.js";
 import { getCategories } from "../services/categorieService.js";
 import { uploadProductImage } from "../services/cloudinaryService.js";
+import { isAdmin } from "../utils/auth.js";
 import {
   getProduits,
   createProduit,
@@ -169,15 +170,22 @@ export async function renderProduitsPage() {
   const app = document.getElementById("app");
   const [produits, categories] = await Promise.all([getProduits(), getCategories()]);
 
+  // Déterminez si on affiche le bouton d'action principal
+  const headerAction = isAdmin() ? {
+    actionLabel: "Nouveau produit",
+    actionId: "addProduitBtn",
+    actionIcon: "fa-plus"
+  } : {}; // Objet vide si fournisseur -> Aucun bouton généré
+
+
   app.innerHTML = `
     <section>
       ${pageHeader({
         kicker: "Stock",
         title: "Produits",
         subtitle: "Gérez votre inventaire de produits et vos images Cloudinary.",
-        actionLabel: "Nouveau produit",
-        actionId: "addProduitBtn",
-        actionIcon: "fa-plus",
+        ...headerAction,  // Injecte le bouton uniquement pour l'admin
+        
       })}
 
       <article class="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
@@ -190,31 +198,15 @@ export async function renderProduitsPage() {
           rows: produits,
           emptyMessage: "Aucun produit en stock.",
           columns: [
-            { 
-              label: "Visuel", 
-              render: (p) => {
-                const src = p.imageUrl || "https://placehold.co";
-                return `<img src="${escapeHtml(src)}" alt="${escapeHtml(p.nom)}" class="h-10 w-10 rounded-xl border border-slate-100 object-cover shadow-sm" onerror="this.src='https://placehold.co'"/>`;
-              } 
-            },
-            { label: "Réf", render: (p) => `<code class="rounded bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">${escapeHtml(p.reference)}</code>` },
-            { label: "Nom", render: (p) => `<strong class="font-bold text-slate-950">${escapeHtml(p.nom)}</strong>` },
-            { 
-              label: "Catégorie", 
-              render: (p) => {
-                const cat = categories.find((c) => c.id === p.categorieId);
-                return escapeHtml(cat ? cat.libelle : "Inconnue");
-              }
-            },
+            { label: "Visuel", render: (p) => `<img src="${p.imageUrl}" class="h-10 w-10 object-cover rounded-xl"/>` },
+            { label: "Réf", render: (p) => `<code>${p.reference}</code>` },
+            { label: "Nom", render: (p) => `<strong>${p.nom}</strong>` },
+            { label: "Catégorie", render: (p) => categories.find((c) => c.id === p.categorieId)?.libelle || "Inconnue" },
             { label: "P. Vente", render: (p) => `${Number(p.prixVente).toFixed(2)} €` },
-            { 
-              label: "Stock", 
-              render: (p) => {
-                const badgeColor = p.quantite <= 3 ? "bg-rose-50 text-rose-700 ring-rose-600/10" : "bg-emerald-50 text-emerald-700 ring-emerald-600/10";
-                return `<span class="inline-flex items-center rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset ${badgeColor}">${p.quantite} u.</span>`;
-              } 
-            },
-            {
+            { label: "Stock", render: (p) => `<span>${p.quantite} u.</span>` },
+
+            // CONDITION POUR LES ACTIONS :
+            ...(isAdmin() ? [{
               label: "Actions",
               render: (p) => `
                 <div class="flex gap-2">
@@ -225,16 +217,20 @@ export async function renderProduitsPage() {
                     <i class="fa-solid fa-trash"></i>
                   </button>
                 </div>
-              `,
-            },
-          ],
+                 `
+            }] : []) // Si pas admin, la colonne action disparaît complètement 
+          ]
         })}
       </article>
     </section>
   `;
 
-  bindProduitEvents(produits, categories);
+  // Évitez de lier des événements sur des boutons cachés
+  if (isAdmin()) {
+    bindProduitEvents(produits, categories);
+  }
 }
+
 
 function bindProduitEvents(produits, categories) {
   document.getElementById("addProduitBtn").addEventListener("click", () => openProduitForm(null, categories));
